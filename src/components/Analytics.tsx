@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 import Script from "next/script";
 import { useEffect, useSyncExternalStore } from "react";
 import { medir } from "@/lib/medir";
@@ -46,7 +47,7 @@ export default function Analytics() {
       )}
       {respuesta === "" && (
         <div role="region" aria-label="Aviso de cookies" className="fixed inset-x-3 bottom-24 z-50 rounded-2xl bg-white p-5 text-noche shadow-2xl sm:bottom-5 sm:left-5 sm:right-auto sm:max-w-sm">
-          <p>Usamos cookies de Google y Meta para saber cuántas visitas llegan y desde qué anuncios.</p>
+          <p>Usamos cookies de Google y Meta para saber cuántas visitas llegan y desde qué anuncios. <Link href="/privacidad" className="underline underline-offset-4">Más información</Link></p>
           <div className="mt-4 flex gap-2">
             <button type="button" onClick={() => decidir("si")} className="boton boton-marca px-5 py-2.5 text-sm">Aceptar</button>
             <button type="button" onClick={() => decidir("no")} className="boton border border-noche/25 px-5 py-2.5 text-sm">No, gracias</button>

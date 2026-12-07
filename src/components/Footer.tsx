@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 export default function Footer() {
   return (
     <footer className="border-t border-white/10 pb-28 pt-14 text-niebla">
@@ -10,7 +12,8 @@ export default function Footer() {
           </a>
         </p>
       </div>
-      <p className="contenedor mt-8 text-sm">© {new Date().getFullYear()} EmpreWeb. Todos los derechos reservados.</p>
+      <p className="contenedor mt-8 text-sm">© {new Date().getFullYear()} EmpreWeb. Todos los derechos reservados.{" "}
+        <Link href="/privacidad" className="underline underline-offset-4 hover:text-white">Política de privacidad</Link></p>
     </footer>
   );
 }

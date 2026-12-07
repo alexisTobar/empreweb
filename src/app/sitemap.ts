@@ -1,7 +1,8 @@
 import { MetadataRoute } from 'next'
+import { SITIO } from '@/lib/sitio'
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = 'https://empreweb.cl'
+  const baseUrl = SITIO
 
   return [
     {
@@ -10,14 +11,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'monthly',
       priority: 1,
     },
-    // Si en el futuro creas una página de /blog o /servicios, las sumas aquí:
-    /*
     {
-      url: `${baseUrl}/proyectos`,
-      lastModified: new Date(),
-      changeFrequency: 'weekly',
-      priority: 0.8,
+      url: `${baseUrl}/privacidad`,
+      changeFrequency: 'yearly',
+      priority: 0.2,
     },
-    */
   ]
 }

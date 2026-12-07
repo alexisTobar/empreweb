@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Bricolage_Grotesque, Schibsted_Grotesk } from "next/font/google";
 import "./globals.css";
 import Analytics from "@/components/Analytics";
+import { NEGOCIO, SITIO } from "@/lib/sitio";
 
 const schibsted = Schibsted_Grotesk({
   variable: "--font-schibsted",
@@ -14,10 +15,10 @@ const bricolage = Bricolage_Grotesque({
 });
 
 export const metadata: Metadata = {
-  title: "EmpreWeb | Diseño Web Profesional y Ecommerce en Chile",
-  description: "Landing pages, sitios web y tiendas online hechos en Talagante para pymes y emprendedores. Planes desde $99.990, pago único.",
+  title: "Páginas web en Talagante | EmpreWeb",
+  description: "Diseño de páginas web, landing pages y tiendas online en Talagante para pymes y emprendedores. Planes desde $99.990, pago único.",
   
-  metadataBase: new URL("https://empreweb.cl"),
+  metadataBase: new URL(SITIO),
   
   alternates: {
     canonical: "/",
@@ -31,9 +32,9 @@ export const metadata: Metadata = {
   },
 
   openGraph: {
-    title: "EmpreWeb | La página web de tu negocio",
+    title: "Páginas web en Talagante | EmpreWeb",
     description: "Landing pages, sitios y tiendas online. Planes desde $99.990, pago único.",
-    url: "https://empreweb.cl",
+    url: SITIO,
     siteName: "EmpreWeb Studio",
     images: [{
       url: "/og.png", 
@@ -47,7 +48,7 @@ export const metadata: Metadata = {
 
   twitter: {
     card: "summary_large_image",
-    title: "EmpreWeb | Desarrollo Web en Talagante",
+    title: "Páginas web en Talagante | EmpreWeb",
     description: "Landing pages, sitios y tiendas online. Planes desde $99.990, pago único.",
     images: ["/og.png"],
   },
@@ -63,6 +64,7 @@ export default function RootLayout({
       <body className="font-sans antialiased">
         {children}
         <Analytics />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(NEGOCIO) }} />
       </body>
     </html>
   );

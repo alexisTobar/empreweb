@@ -1,4 +1,5 @@
 import { MetadataRoute } from 'next'
+import { SITIO } from '@/lib/sitio'
 
 export default function robots(): MetadataRoute.Robots {
   return {
@@ -7,6 +8,6 @@ export default function robots(): MetadataRoute.Robots {
       allow: '/',
       disallow: '/private/', // Aquí puedes bloquear carpetas que no quieras que se vean
     },
-    sitemap: 'https://empreweb.cl/sitemap.xml',
+    sitemap: `${SITIO}/sitemap.xml`,
   }
 }
