@@ -6,6 +6,7 @@ import Reveal from "./Reveal";
 
 const faqs = [
   { q: "¿Cómo se paga?", a: "La mitad al partir y la otra mitad cuando te entregamos la web. La carga de productos adicionales se hace después de la entrega." },
+  { q: "¿Quién paga el dominio y el hosting?", a: "En los planes van incluidos el primer año y desde el segundo los renuevas tú. Con el precio emprendedor, disponible en los planes Starter, los pagas tú desde el inicio y te ayudamos a elegirlos." },
   { q: "¿Cuánto se demora?", a: "Lo habitual son 7 a 14 días hábiles, según cuántos proyectos tengamos en curso. El plazo máximo garantizado es de 30 días hábiles." },
   { q: "¿Cuánto cuesta que ustedes suban más productos?", a: "$5.000 por producto en la tienda online y $3.000 en el plan Premium. Los cargamos a mano, con descripciones y atributos pensados para que Google los encuentre." },
   { q: "¿Qué cubre la garantía?", a: "La actualización y corrección de información técnica de la web después de la entrega, sin costo adicional." },

@@ -8,7 +8,7 @@ import { whatsapp } from "@/lib/contacto";
 type Category = "Landing" | "Web" | "Ecommerce";
 
 interface Feature { text: string; included: boolean; }
-interface Plan { name: string; price: string; highlight: boolean; features: Feature[]; }
+interface Plan { name: string; price: string; highlight: boolean; features: Feature[]; emprendedor?: string; }
 
 const categorias: { id: Category; nombre: string; detalle: string }[] = [
   { id: "Landing", nombre: "Landing", detalle: "Una sola página para presentar un producto o servicio y recibir contactos." },
@@ -19,7 +19,7 @@ const categorias: { id: Category; nombre: string; detalle: string }[] = [
 const pricingData: Record<Category, Plan[]> = {
   Landing: [
     { 
-      name: "Plan Starter", price: "99.990", highlight: false,
+      name: "Plan Starter", price: "99.990", highlight: false, emprendedor: "49.990",
       features: [
         { text: "Una sección", included: true }, { text: "Adaptable a móviles", included: true },
         { text: "Botón de WhatsApp", included: true }, { text: "Formulario contacto", included: true },
@@ -52,7 +52,7 @@ const pricingData: Record<Category, Plan[]> = {
   ],
   Web: [
     { 
-      name: "Plan Starter", price: "249.990", highlight: false,
+      name: "Plan Starter", price: "249.990", highlight: false, emprendedor: "129.990",
       features: [
         { text: "Hasta 3 páginas", included: true }, { text: "Adaptable a móviles", included: true },
         { text: "Auto-administrable WP", included: true }, { text: "Botón WhatsApp", included: true },
@@ -87,7 +87,7 @@ const pricingData: Record<Category, Plan[]> = {
   ],
   Ecommerce: [
     { 
-      name: "Plan Starter", price: "309.990", highlight: false,
+      name: "Plan Starter", price: "309.990", highlight: false, emprendedor: "159.990",
       features: [
         { text: "Catálogo (50 productos)", included: true }, { text: "Carrito de compras", included: true },
         { text: "Gestión de pedidos", included: true }, { text: "Adaptable a móviles", included: true },
@@ -173,6 +173,22 @@ export default function Pricing() {
                     <h3 className="font-titulo text-2xl font-bold">{corto}</h3>
                     <p className="font-titulo mt-3 text-5xl font-extrabold tracking-tight">${plan.price}</p>
                     <p className="mt-1 text-sm text-niebla">CLP, pago único</p>
+                    <p className="mt-3 text-sm font-bold">Incluye dominio .cl y hosting el primer año</p>
+                    {plan.emprendedor && (
+                      <div className="mt-5 rounded-2xl border border-dashed border-lima/50 bg-lima/5 p-4">
+                        <p className="text-sm font-bold text-lima">Precio emprendedor</p>
+                        <p className="font-titulo mt-1 text-3xl font-extrabold tracking-tight">${plan.emprendedor}</p>
+                        <p className="mt-1 text-sm text-niebla">Tú pagas tu dominio y tu hosting.</p>
+                        <a
+                          href={whatsapp(`Hola, quiero cotizar el plan ${corto} de ${categoria.nombre.toLowerCase()} con precio emprendedor ($${plan.emprendedor})`)}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="mt-2 inline-block text-sm font-bold underline underline-offset-4"
+                        >
+                          Cotizar como emprendedor
+                        </a>
+                      </div>
+                    )}
                     <ul className="mt-6 space-y-3 border-t border-white/10 pt-6">
                       {anterior && <li className="font-bold text-lima">Todo lo de {anterior}, más:</li>}
                       {plan.features.filter((f) => f.included).map((f) => (
