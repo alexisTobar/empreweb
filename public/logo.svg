@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 790 162" width="790" height="162" role="img" aria-label="empreweb">
+  <g fill="none" stroke="#1677ff" stroke-width="18" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 80H84A36 36 0 1 0 76 103"/>
+    <path d="M114 120V44M114 68A24 24 0 0 1 162 68V120M162 68A24 24 0 0 1 210 68V120"/>
+    <path d="M240 44V150"/><circle cx="276" cy="80" r="36"/>
+    <path d="M342 120V44M342 76A32 32 0 0 1 374 44"/>
+    <path d="M392 80H464A36 36 0 1 0 456 103"/>
+    <path d="M488 44L512 120L536 56L560 120L584 44"/>
+    <path d="M604 80H676A36 36 0 1 0 668 103"/>
+    <path d="M706 12V120"/><circle cx="742" cy="80" r="36"/>
+  </g>
+  <circle cx="536" cy="146" r="10" fill="#38bdf8"/>
+</svg>

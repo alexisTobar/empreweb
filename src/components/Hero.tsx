@@ -1,115 +1,116 @@
 "use client";
-import { motion, AnimatePresence } from "framer-motion";
-import { Rocket, ChevronRight, Globe, ShoppingCart, Layout } from "lucide-react";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { useEffect, useState } from "react";
+import { ArrowRight } from "lucide-react";
+import MiniSite, { plantillas } from "./MiniSite";
+
+const datos = [
+  ["7 a 14", "días hábiles de entrega habitual"],
+  ["50 / 50", "mitad al partir, mitad al entregar"],
+  ["$0", "de mensualidad"],
+];
 
 export default function Hero() {
-  const words = ["LANDING PAGES", "SITIOS WEB", "E-COMMERCE"];
-  const [index, setIndex] = useState(0);
+  const [i, setI] = useState(0);
+  const quieto = useReducedMotion();
+  const p = plantillas[i];
 
   useEffect(() => {
-    const interval = setInterval(() => {
-      setIndex((prev) => (prev + 1) % words.length);
-    }, 3000);
-    return () => clearInterval(interval);
-  }, []);
+    if (quieto) return;
+    const t = setInterval(() => {
+      if (!document.hidden) setI((n) => (n + 1) % plantillas.length);
+    }, 3200);
+    return () => clearInterval(t);
+  }, [quieto]);
 
   return (
-    <section id="inicio" className="relative min-h-screen flex items-center justify-center overflow-hidden bg-transparent py-20 transition-colors duration-500">
-      
-      {/* Capa de Video de Textura Adaptable */}
-      <div className="absolute inset-0 z-0">
-        <video autoPlay muted loop playsInline className="w-full h-full object-cover opacity-[0.03] dark:opacity-[0.06] grayscale contrast-125">
-          <source src="https://assets.mixkit.co/videos/preview/mixkit-digital-animation-of-blue-data-flow-background-9982-large.mp4" type="video/mp4" />
-        </video>
-        {/* Gradientes de profundidad: El 'from' y 'to' ahora usan las variables de fondo para no chocar */}
-        <div className="absolute inset-0 bg-gradient-to-b from-background via-transparent to-background opacity-80" />
-      </div>
+    <section id="inicio" className="relative overflow-hidden pb-20 pt-32 md:pt-40">
+      <svg aria-hidden viewBox="0 0 128 128" fill="none" className="pointer-events-none absolute -right-40 top-[30rem] lg:-top-10 w-[52rem] max-w-none text-marca/30">
+        <motion.path
+          d="M28 64H100A36 36 0 1 0 92 87"
+          stroke="currentColor"
+          strokeWidth="16"
+          strokeLinecap="round"
+          initial={quieto ? false : { pathLength: 0 }}
+          animate={{ pathLength: 1 }}
+          transition={{ duration: 1.6, ease: [0.65, 0, 0.35, 1] }}
+        />
+      </svg>
 
-      <div className="relative z-10 max-w-7xl mx-auto px-6">
-        <div className="flex flex-col items-center text-center">
-          
-          {/* Badge Superior Adaptativo */}
-         
-
-          {/* Título Principal con contraste corregido */}
-          <div className="mb-8">
-            <motion.h1 
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              className="text-4xl md:text-7xl lg:text-8xl font-black tracking-tighter text-foreground leading-tight uppercase italic transition-colors duration-500"
-            >
-              Potenciamos tu <br />
-              <div className="h-[1.2em] relative flex justify-center items-center overflow-hidden">
-                <AnimatePresence mode="wait">
-                  <motion.span
-                    key={words[index]}
-                    initial={{ y: 50, opacity: 0 }}
-                    animate={{ y: 0, opacity: 1 }}
-                    exit={{ y: -50, opacity: 0 }}
-                    transition={{ duration: 0.5, ease: "circOut" }}
-                    className="absolute text-transparent bg-clip-text bg-gradient-to-r from-blue-700 via-blue-500 to-cyan-600 dark:from-blue-600 dark:via-blue-400 dark:to-cyan-300 inline-block w-full py-2"
-                  >
-                    {words[index]}
-                  </motion.span>
-                </AnimatePresence>
-              </div>
-            </motion.h1>
+      <div className="contenedor relative grid items-center gap-14 lg:grid-cols-[1fr_1.1fr]">
+        <motion.div className="min-w-0" initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8 }}>
+          <h1 className="font-titulo text-5xl font-extrabold leading-[0.98] tracking-tight md:text-7xl">
+            La web que tu
+            <span className="block overflow-hidden pb-[0.12em] text-lima">
+              <AnimatePresence initial={false}>
+                <motion.span
+                  key={p.rubro}
+                  className="block whitespace-nowrap"
+                  initial={{ y: "100%" }}
+                  animate={{ y: 0 }}
+                  transition={{ type: "spring", stiffness: 220, damping: 26 }}
+                >
+                  {p.rubro}
+                </motion.span>
+              </AnimatePresence>
+            </span>
+            necesita.
+          </h1>
+          <p className="mt-6 max-w-lg text-lg leading-relaxed text-niebla md:text-xl">
+            Landing pages, sitios y tiendas online hechos en Talagante. Pagas una vez y es tuya.
+          </p>
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+            <a href="#precios" className="boton boton-lima">Planes desde $99.990 <ArrowRight size={18} /></a>
+            <a href="#proyectos" className="boton boton-linea">Ver proyectos</a>
           </div>
+        </motion.div>
 
-          {/* Propuesta de Valor */}
+        <motion.div
+          className="relative min-w-0 [perspective:1600px]"
+          initial={{ opacity: 0, y: 60 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 1, delay: 0.2 }}
+        >
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.4 }}
-            className="max-w-3xl mb-12"
+            className="overflow-hidden rounded-2xl border border-white/15 bg-panel shadow-[0_40px_90px_-30px_rgba(10,108,255,0.65)]"
+            initial={{ rotateY: -12, rotateX: 6 }}
+            whileHover={{ rotateY: 0, rotateX: 0 }}
+            transition={{ type: "spring", stiffness: 80, damping: 16 }}
           >
-            <p className="text-foreground/70 text-lg md:text-2xl font-medium mb-10 transition-colors duration-500">
-              Transformamos tu negocio con tecnología que <span className="text-foreground font-bold underline decoration-blue-500/50">vende de verdad</span>.
-            </p>
-            
-            <div className="flex flex-wrap justify-center gap-3">
-              {[
-                { icon: <Layout size={14}/>, label: "Landings" },
-                { icon: <Globe size={14}/>, label: "Sitios Web" },
-                { icon: <ShoppingCart size={14}/>, label: "Ecommerce" }
-              ].map((item, i) => (
-                <span key={i} className="flex items-center gap-2 bg-foreground/5 px-4 py-2 rounded-xl border border-foreground/10 text-[10px] font-bold text-foreground/60 uppercase tracking-widest transition-all hover:bg-foreground/10">
-                  {item.icon} {item.label}
-                </span>
-              ))}
+            <div className="flex items-center gap-1.5 border-b border-white/10 px-4 py-3">
+              <span className="h-3 w-3 rounded-full bg-[#ff5f57]" />
+              <span className="h-3 w-3 rounded-full bg-[#febc2e]" />
+              <span className="h-3 w-3 rounded-full bg-[#28c840]" />
+              <span className="ml-3 flex-1 rounded-md bg-white/5 px-3 py-1 text-xs text-niebla">tu{p.id}.cl</span>
+            </div>
+            <div className="relative aspect-[100/70] overflow-hidden">
+              <AnimatePresence initial={false}>
+                <motion.div
+                  key={p.id}
+                  className="absolute inset-0"
+                  style={{ background: p.fondo }}
+                  initial={{ clipPath: "inset(0 0 0 100%)" }}
+                  animate={{ clipPath: "inset(0 0 0 0%)" }}
+                  exit={{ opacity: 0.99 }}
+                  transition={{ duration: 0.8, ease: [0.76, 0, 0.24, 1] }}
+                >
+                  <MiniSite p={p} />
+                </motion.div>
+              </AnimatePresence>
             </div>
           </motion.div>
 
-          {/* Botones de Acción */}
-          <motion.div 
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.6 }}
-            className="flex flex-col sm:flex-row gap-5 w-full sm:w-auto"
-          >
-            <motion.a 
-              href="#precios" 
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-              className="group bg-blue-600 text-white px-10 py-5 rounded-2xl font-black uppercase tracking-widest flex items-center justify-center gap-3 transition-all hover:bg-blue-700 shadow-xl shadow-blue-600/20"
-            >
-              Ver Ofertas <Rocket size={18} className="group-hover:-translate-y-1 transition-transform" />
-            </motion.a>
-            <motion.a 
-              href="#contacto" 
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-              className="bg-foreground/5 hover:bg-foreground/10 backdrop-blur-md border border-foreground/10 text-foreground px-10 py-5 rounded-2xl font-black uppercase tracking-widest flex items-center justify-center gap-3 transition-all shadow-sm"
-            >
-              Cotizar ahora <ChevronRight size={18} />
-            </motion.a>
-          </motion.div>
-        </div>
+        </motion.div>
       </div>
 
-      {/* Fade inferior dinámico que usa la variable de fondo */}
-      <div className="absolute bottom-0 left-0 w-full h-40 bg-gradient-to-t from-background to-transparent z-10" />
+      <dl className="contenedor relative mt-16 grid sm:grid-cols-3">
+        {datos.map(([n, t]) => (
+          <div key={n} className="border-t border-white/15 py-5 sm:pr-6">
+            <dt className="font-titulo text-4xl font-extrabold">{n}</dt>
+            <dd className="mt-1 text-niebla">{t}</dd>
+          </div>
+        ))}
+      </dl>
     </section>
   );
 }

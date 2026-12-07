@@ -1,17 +1,25 @@
 "use client";
-import { motion, AnimatePresence } from "framer-motion";
-import { Check, Zap, X, ShieldCheck } from "lucide-react";
 import { useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
+import { Check } from "lucide-react";
+import Reveal from "./Reveal";
+import { whatsapp } from "@/lib/contacto";
 
 type Category = "Landing" | "Web" | "Ecommerce";
 
 interface Feature { text: string; included: boolean; }
-interface Plan { name: string; oldPrice: string; price: string; highlight: boolean; features: Feature[]; }
+interface Plan { name: string; price: string; highlight: boolean; features: Feature[]; }
+
+const categorias: { id: Category; nombre: string; detalle: string }[] = [
+  { id: "Landing", nombre: "Landing", detalle: "Una sola página para presentar un producto o servicio y recibir contactos." },
+  { id: "Web", nombre: "Sitio web", detalle: "Varias páginas para ordenar tus servicios y que te encuentren en Google." },
+  { id: "Ecommerce", nombre: "Tienda online", detalle: "Catálogo, carro de compras y gestión de pedidos, administrable por ti." },
+];
 
 const pricingData: Record<Category, Plan[]> = {
   Landing: [
     { 
-      name: "Plan Starter", oldPrice: "124.988", price: "99.990", highlight: false,
+      name: "Plan Starter", price: "99.990", highlight: false,
       features: [
         { text: "Una sección", included: true }, { text: "Adaptable a móviles", included: true },
         { text: "Botón de WhatsApp", included: true }, { text: "Formulario contacto", included: true },
@@ -21,28 +29,30 @@ const pricingData: Record<Category, Plan[]> = {
       ] 
     },
     { 
-      name: "Plan Standard", oldPrice: "199.988", price: "159.990", highlight: true,
+      name: "Plan Standard", price: "159.990", highlight: true,
       features: [
-        { text: "3 secciones", included: true }, { text: "Adaptable a móviles", included: true },
-        { text: "Botón de WhatsApp", included: true }, { text: "Galería de imágenes", included: true },
-        { text: "Mapa de ubicación", included: true }, { text: "Optimización SEO", included: true },
-        { text: "Google Analytics", included: false }, { text: "Integración Pixel Ads", included: false }
-      ] 
+        { text: "3 secciones", included: true },
+        { text: "Galería de imágenes", included: true },
+        { text: "Mapa de ubicación", included: true },
+        { text: "Optimización SEO", included: true },
+        { text: "Google Analytics", included: false },
+        { text: "Integración Pixel Ads", included: false }
+      ]
     },
     { 
-      name: "Plan Premium", oldPrice: "262.488", price: "209.990", highlight: false,
+      name: "Plan Premium", price: "209.990", highlight: false,
       features: [
-        { text: "5 secciones", included: true }, { text: "Botón de WhatsApp", included: true },
-        { text: "Optimización SEO ", included: true }, { text: "Google Analytics", included: true },
-        { text: "Mapa de ubicación", included: true }, { text: "Optimización SEO", included: true },
-        { text: "Estadísticas del sitio", included: true }, { text: "Multi-idioma", included: true },
+        { text: "5 secciones", included: true },
+        { text: "Google Analytics", included: true },
+        { text: "Estadísticas del sitio", included: true },
+        { text: "Multi-idioma", included: true },
         { text: "Integración Pixel Ads", included: true }
-      ] 
+      ]
     },
   ],
   Web: [
     { 
-      name: "Plan Starter", oldPrice: "312.488", price: "249.990", highlight: false,
+      name: "Plan Starter", price: "249.990", highlight: false,
       features: [
         { text: "Hasta 3 páginas", included: true }, { text: "Adaptable a móviles", included: true },
         { text: "Auto-administrable WP", included: true }, { text: "Botón WhatsApp", included: true },
@@ -51,27 +61,33 @@ const pricingData: Record<Category, Plan[]> = {
       ] 
     },
     { 
-      name: "Plan Standard", oldPrice: "412.488", price: "329.990", highlight: true,
+      name: "Plan Standard", price: "329.990", highlight: true,
       features: [
-        { text: "Hasta 5 páginas", included: true }, { text: "Auto-administrable WP", included: true },
-        { text: "Sección de Blogs", included: true }, { text: "Mapa de ubicación", included: true },
-        { text: "Galería de imágenes", included: true }, { text: "Optimización SEO", included: true },
-        { text: "Google Analytics", included: true }, { text: "ChatBot inteligente", included: false }
-      ] 
+        { text: "Hasta 5 páginas", included: true },
+        { text: "Sección de Blogs", included: true },
+        { text: "Mapa de ubicación", included: true },
+        { text: "Galería de imágenes", included: true },
+        { text: "Optimización SEO", included: true },
+        { text: "Google Analytics", included: true },
+        { text: "ChatBot inteligente", included: false }
+      ]
     },
     { 
-      name: "Plan Premium", oldPrice: "449.988", price: "359.990", highlight: false,
+      name: "Plan Premium", price: "359.990", highlight: false,
       features: [
-        { text: "Hasta 10 páginas", included: true }, { text: "Sección Blogs + Comentarios", included: true },
-        { text: "Registro de usuarios", included: true }, { text: "Optimización SEO ", included: true },
-        { text: "Google Analytics + Stats", included: true }, { text: "ChatBot Inteligente", included: true },
-        { text: "Video tutoriales", included: true }, { text: "Pixel Ads", included: true }
-      ] 
+        { text: "Hasta 10 páginas", included: true },
+        { text: "Comentarios en el blog", included: true },
+        { text: "Registro de usuarios", included: true },
+        { text: "Estadísticas del sitio", included: true },
+        { text: "ChatBot inteligente", included: true },
+        { text: "Video tutoriales", included: true },
+        { text: "Pixel Ads", included: true }
+      ]
     },
   ],
   Ecommerce: [
     { 
-      name: "Plan Starter", oldPrice: "387.488", price: "309.990", highlight: false,
+      name: "Plan Starter", price: "309.990", highlight: false,
       features: [
         { text: "Catálogo (50 productos)", included: true }, { text: "Carrito de compras", included: true },
         { text: "Gestión de pedidos", included: true }, { text: "Adaptable a móviles", included: true },
@@ -80,140 +96,108 @@ const pricingData: Record<Category, Plan[]> = {
       ] 
     },
     { 
-      name: "Plan Standard", oldPrice: "499.988", price: "399.990", highlight: true,
+      name: "Plan Standard", price: "399.990", highlight: true,
       features: [
-        { text: "Catálogo (100 productos)", included: true }, { text: "Filtros y Buscador", included: true },
-        { text: "Cupones de descuento", included: true }, { text: "SEO optimizado", included: true },
-        { text: "Chilexpress/Starken", included: true }, { text: "Estadísticas sitio", included: true },
-        { text: "Blog de noticias", included: true }, { text: "Chatbot", included: false }
-      ] 
+        { text: "Catálogo (100 productos)", included: true },
+        { text: "Filtros y Buscador", included: true },
+        { text: "Cupones de descuento", included: true },
+        { text: "SEO optimizado", included: true },
+        { text: "Chilexpress/Starken", included: true },
+        { text: "Estadísticas sitio", included: true },
+        { text: "Blog de noticias", included: true },
+        { text: "Chatbot", included: false }
+      ]
     },
     { 
-      name: "Plan Premium", oldPrice: "624.988", price: "499.990", highlight: false,
+      name: "Plan Premium", price: "499.990", highlight: false,
       features: [
-        { text: "Catálogo (150 productos)", included: true }, { text: "Lista de deseados", included: true },
-        { text: "Comentarios productos", included: true }, { text: "Pixel Ads", included: true },
-        { text: "Reviews de usuarios", included: true }, { text: "Chatbot IA", included: true },
-        { text: "Multi-idioma", included: true }, { text: "Blog + Comentarios", included: true }
-      ] 
+        { text: "Catálogo (150 productos)", included: true },
+        { text: "Lista de deseados", included: true },
+        { text: "Comentarios y reseñas de productos", included: true },
+        { text: "Comentarios en el blog", included: true },
+        { text: "Chatbot IA", included: true },
+        { text: "Multi-idioma", included: true },
+        { text: "Pixel Ads", included: true }
+      ]
     },
   ],
 };
 
 export default function Pricing() {
-  const [activeTab, setActiveTab] = useState<Category>("Landing");
+  const [activa, setActiva] = useState<Category>("Landing");
+  const categoria = categorias.find((c) => c.id === activa)!;
 
   return (
-    <section id="precios" className="py-32 bg-transparent px-6 relative z-10 transition-colors duration-500">
-      <div className="max-w-7xl mx-auto">
-        <div className="text-center mb-12">
-          <motion.h2 
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="text-6xl md:text-8xl font-black text-foreground mb-6 uppercase tracking-tighter italic transition-colors"
-          >
-            Planes
-          </motion.h2>
+    <section id="precios" className="relative py-20 md:py-28">
+      <div className="contenedor relative text-center">
+        <Reveal>
+          <h2 className="titulo">Planes y precios</h2>
+          <p className="mt-4 text-lg text-niebla">{categoria.detalle}</p>
+        </Reveal>
 
-          {/* BLOQUE DE PAGO ÚNICO ADAPTATIVO */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.95 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true }}
-            className="max-w-3xl mx-auto mb-16 p-8 rounded-[2.5rem] bg-blue-600/10 border border-blue-600/20 backdrop-blur-xl relative overflow-hidden group shadow-lg shadow-blue-500/5 transition-all"
-          >
-            <div className="flex flex-col md:flex-row items-center gap-6 relative z-10 text-center md:text-left">
-              <div className="p-4 bg-blue-600/20 rounded-2xl text-blue-600 dark:text-blue-400 transition-colors">
-                <ShieldCheck size={40} />
-              </div>
-              <div>
-                <h3 className="text-xl md:text-2xl font-black text-foreground mb-2 uppercase italic tracking-tight transition-colors">
-                  Pago Único <span className="text-blue-600 dark:text-blue-500">(Sin Mensualidades)</span>
-                </h3>
-                <p className="text-foreground/60 text-sm md:text-base leading-relaxed transition-colors">
-                  Sin contratos ni costos ocultos. <span className="text-foreground font-bold">Pagas una vez</span> y obtienes tu sitio web completo, optimizado y bajo tu total control.
-                </p>
-              </div>
-            </div>
-            <div className="absolute -right-10 -bottom-10 w-40 h-40 bg-blue-600/10 rounded-full blur-3xl group-hover:bg-blue-600/20 transition-all duration-700" />
-          </motion.div>
-          
-          {/* TABS SELECTOR */}
-          <div className="flex flex-wrap justify-center gap-4 mb-16">
-            {(["Landing", "Web", "Ecommerce"] as Category[]).map((tab) => (
-              <button
-                key={tab}
-                onClick={() => setActiveTab(tab)}
-                className={`px-8 py-3 rounded-full font-bold uppercase tracking-widest transition-all relative ${
-                  activeTab === tab ? "text-white" : "text-foreground/50 hover:text-foreground"
-                }`}
-              >
-                {tab}
-                {activeTab === tab && (
-                  <motion.div layoutId="activeTab" className="absolute inset-0 bg-blue-600 rounded-full -z-10 shadow-[0_0_20px_rgba(37,99,235,0.5)]" />
-                )}
-              </button>
-            ))}
-          </div>
+        <div className="mt-9 inline-flex max-w-full justify-center gap-1 rounded-full border border-white/10 bg-panel p-1.5">
+          {categorias.map((c) => (
+            <button key={c.id} type="button" aria-pressed={activa === c.id} onClick={() => setActiva(c.id)} className="relative cursor-pointer whitespace-nowrap rounded-full px-3 py-3 text-sm font-bold sm:px-5 sm:text-base">
+              {activa === c.id && (
+                <motion.span layoutId="pestana" className="absolute inset-0 rounded-full bg-marca" transition={{ type: "spring", stiffness: 350, damping: 30 }} />
+              )}
+              <span className="relative">{c.nombre}</span>
+            </button>
+          ))}
         </div>
 
-        {/* GRID DE PLANES */}
-        <motion.div layout className="grid md:grid-cols-3 gap-8">
-          <AnimatePresence mode="wait">
-            {pricingData[activeTab].map((plan, i) => (
-              <motion.div
-                key={`${activeTab}-${plan.name}`}
-                initial={{ opacity: 0, y: 20, scale: 0.95 }}
-                animate={{ opacity: 1, y: 0, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.95 }}
-                transition={{ duration: 0.3, delay: i * 0.1 }}
-                /* CAMBIO CLAVE: Usamos glass-pro o un fondo azulado si es destacado */
-                className={`p-10 rounded-[3.5rem] border transition-all duration-500 relative flex flex-col group ${
-                  plan.highlight 
-                    ? 'border-blue-600 bg-blue-600/[0.08] dark:bg-blue-600/20 shadow-xl shadow-blue-500/10' 
-                    : 'glass-pro'
-                }`}
-              >
-                {plan.highlight && (
-                  <div className="absolute top-8 right-8 text-blue-600"><Zap size={24} fill="currentColor" /></div>
-                )}
-                <h3 className="text-sm uppercase tracking-[0.3em] font-bold text-blue-600 mb-2">{activeTab}</h3>
-                <h4 className="text-2xl font-black text-foreground mb-6 uppercase tracking-tight transition-colors">{plan.name}</h4>
-                <div className="mb-10">
-                  <span className="text-foreground/40 line-through text-lg block mb-1 transition-colors">${plan.oldPrice}</span>
-                  <div className="flex items-baseline gap-2">
-                    <span className="text-4xl font-black text-foreground transition-colors">${plan.price}</span>
-                    <span className="text-foreground/50 text-xs font-bold uppercase tracking-widest transition-colors">CLP</span>
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={activa}
+            className="mt-14 grid items-stretch gap-6 text-left lg:grid-cols-3"
+            initial="oculto"
+            animate="visible"
+            exit={{ opacity: 0, y: -16, transition: { duration: 0.2 } }}
+            variants={{ visible: { transition: { staggerChildren: 0.12 } } }}
+          >
+            {pricingData[activa].map((plan, i) => {
+              const corto = plan.name.replace("Plan ", "");
+              const anterior = pricingData[activa][i - 1]?.name.replace("Plan ", "");
+              const fuera = plan.features.filter((f) => !f.included).map((f) => f.text);
+              return (
+                <motion.article
+                  key={plan.name}
+                  variants={{ oculto: { opacity: 0, y: 40 }, visible: { opacity: 1, y: 0 } }}
+                  whileHover={{ y: -8 }}
+                  className={`relative flex rounded-3xl p-0.5 ${plan.highlight ? "bg-lima" : "bg-white/12"}`}
+                >
+                  {plan.highlight && (
+                    <span className="absolute -top-3.5 left-1/2 -translate-x-1/2 rounded-full bg-lima px-4 py-1 text-sm font-bold text-noche">Recomendado</span>
+                  )}
+                  <div className="flex w-full flex-col rounded-[calc(1.5rem-2px)] bg-panel p-8">
+                    <h3 className="font-titulo text-2xl font-bold">{corto}</h3>
+                    <p className="font-titulo mt-3 text-5xl font-extrabold tracking-tight">${plan.price}</p>
+                    <p className="mt-1 text-sm text-niebla">CLP, pago único</p>
+                    <ul className="mt-6 space-y-3 border-t border-white/10 pt-6">
+                      {anterior && <li className="font-bold text-lima">Todo lo de {anterior}, más:</li>}
+                      {plan.features.filter((f) => f.included).map((f) => (
+                        <li key={f.text} className="flex gap-3">
+                          <Check size={20} className="mt-0.5 shrink-0 text-lima" /> {f.text}
+                        </li>
+                      ))}
+                    </ul>
+                    {fuera.length > 0 && <p className="mt-5 text-sm leading-relaxed text-niebla">No incluye: {fuera.join(", ")}.</p>}
+                    <div className="mt-auto pt-8">
+                      <a
+                        href={whatsapp(`Hola, quiero cotizar el plan ${corto} de ${categoria.nombre.toLowerCase()} ($${plan.price})`)}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className={`boton w-full ${plan.highlight ? "boton-lima" : "boton-marca"}`}
+                      >
+                        Cotizar {corto}
+                      </a>
+                    </div>
                   </div>
-                </div>
-                <ul className="space-y-4 mb-12 flex-grow">
-                  {plan.features.map((feature, j) => (
-                    <li key={j} className={`flex items-start gap-3 text-sm font-medium leading-relaxed transition-colors ${feature.included ? 'text-foreground/70' : 'text-foreground/30'}`}>
-                      {feature.included ? (
-                        <Check className="text-blue-600 mt-0.5 shrink-0" size={18} />
-                      ) : (
-                        <X className="text-red-500/50 dark:text-red-900 mt-0.5 shrink-0" size={18} />
-                      )}
-                      <span className={!feature.included ? 'line-through' : ''}>{feature.text}</span>
-                    </li>
-                  ))}
-                </ul>
-                <motion.button 
-                  whileHover={{ scale: 1.02 }}
-                  whileTap={{ scale: 0.98 }}
-                  onClick={() => window.location.href = '#contacto'}
-                  className={`w-full py-5 rounded-2xl font-black uppercase tracking-widest transition-all ${
-                  plan.highlight 
-                    ? 'bg-blue-600 text-white shadow-lg shadow-blue-600/20' 
-                    : 'bg-foreground text-background hover:bg-blue-600 hover:text-white'
-                }`}>
-                  Quiero este plan
-                </motion.button>
-              </motion.div>
-            ))}
-          </AnimatePresence>
-        </motion.div>
+                </motion.article>
+              );
+            })}
+          </motion.div>
+        </AnimatePresence>
       </div>
     </section>
   );

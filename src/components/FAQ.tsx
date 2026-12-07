@@ -1,106 +1,49 @@
 "use client";
 import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { ChevronRight, HelpCircle, Sparkles } from "lucide-react";
+import { AnimatePresence, motion } from "framer-motion";
+import { Plus } from "lucide-react";
+import Reveal from "./Reveal";
 
 const faqs = [
-  { q: "Modalidad de pago", a: "Se paga el 50% al iniciar el proyecto y el 50% restante una vez finalizado y entregado. Nota: La carga de productos adicionales se realiza tras la entrega oficial de la web." },
-  { q: "¿Cuánto tiempo se demora?", a: "Depende de la carga de proyectos. El plazo máximo garantizado es de 30 días hábiles. Sin embargo, lo habitual es entregar entre 7 a 14 días hábiles." },
-  { q: "Costo por subir productos adicionales", a: "Si prefieres que nosotros gestionemos la carga extra, el costo es de $5.000 CLP por producto en el plan E-commerce y $3.000 CLP en el plan Premium." },
-  { q: "Beneficios de la carga manual SEO", a: "Optimizamos atributos y descripciones de forma manual para que Google indexe tus productos más rápido y vendas más." },
-  { q: "¿Qué cubre la garantía?", a: "Cubre la actualización y corrección de información técnica en la web después de la entrega, sin costo adicional." },
-  { q: "¿Mi web tendrá mantenimiento?", a: "Incluimos mantenimiento gratuito los primeros días según tu plan. Posterior a eso, ofrecemos un servicio opcional de alta disponibilidad." }
+  { q: "¿Cómo se paga?", a: "La mitad al partir y la otra mitad cuando te entregamos la web. La carga de productos adicionales se hace después de la entrega." },
+  { q: "¿Cuánto se demora?", a: "Lo habitual son 7 a 14 días hábiles, según cuántos proyectos tengamos en curso. El plazo máximo garantizado es de 30 días hábiles." },
+  { q: "¿Cuánto cuesta que ustedes suban más productos?", a: "$5.000 por producto en la tienda online y $3.000 en el plan Premium. Los cargamos a mano, con descripciones y atributos pensados para que Google los encuentre." },
+  { q: "¿Qué cubre la garantía?", a: "La actualización y corrección de información técnica de la web después de la entrega, sin costo adicional." },
+  { q: "¿Incluye mantenimiento?", a: "Los primeros días son gratis y la cantidad depende de tu plan. Después, el mantenimiento es opcional y se cotiza aparte." },
 ];
 
 export default function FAQ() {
-  const [expanded, setExpanded] = useState<number | null>(0);
+  const [abierta, setAbierta] = useState<number | null>(0);
 
   return (
-    <div className="flex flex-col gap-6 w-full max-w-2xl mx-auto lg:mx-0">
-      {/* Header de la sección con un toque de brillo */}
-      <div className="mb-4">
-        <motion.div 
-          initial={{ opacity: 0, y: -10 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          className="flex items-center gap-3 text-blue-600 mb-4"
-        >
-          <div className="p-2 bg-blue-600/10 rounded-lg">
-            <Sparkles size={16} className="animate-pulse" />
-          </div>
-          <span className="text-[10px] font-black uppercase tracking-[0.4em]">Soporte Premium</span>
-        </motion.div>
-        
-        <h3 className="text-5xl md:text-6xl font-black text-foreground uppercase italic tracking-tighter leading-none">
-          Dudas <br /><span className="text-blue-600">Comunes</span>
-        </h3>
-      </div>
-
-      <div className="space-y-4">
-        {faqs.map((faq, i) => {
-          const isExpanded = expanded === i;
-          
-          return (
-            <motion.div 
-              key={i}
-              initial={false}
-              animate={{ 
-                scale: isExpanded ? 1.02 : 1,
-                opacity: expanded !== null && !isExpanded ? 0.6 : 1
-              }}
-              className={`group cursor-pointer overflow-hidden rounded-[2.5rem] border transition-all duration-500 ${
-                isExpanded 
-                  ? 'bg-blue-600 border-blue-400 shadow-[0_20px_40px_-15px_rgba(37,99,235,0.4)]' 
-                  : 'glass-pro hover:border-blue-500/50'
-              }`}
-              onClick={() => setExpanded(isExpanded ? null : i)}
-            >
-              <div className="p-7 flex justify-between items-center gap-4">
-                <div className="flex items-center gap-4">
-                  <span className={`text-xs font-black transition-colors ${isExpanded ? 'text-white/40' : 'text-blue-600'}`}>
-                    0{i + 1}
-                  </span>
-                  <span className={`font-bold text-sm md:text-base uppercase tracking-tight transition-colors ${
-                    isExpanded ? 'text-white' : 'text-foreground/80'
-                  }`}>
+    <section id="preguntas" className="py-20 md:py-28">
+      <div className="contenedor grid gap-10 lg:grid-cols-[0.8fr_1.2fr]">
+        <Reveal>
+          <h2 className="titulo">Preguntas frecuentes</h2>
+        </Reveal>
+        <div className="space-y-3">
+          {faqs.map((faq, i) => {
+            const activa = abierta === i;
+            return (
+              <Reveal key={faq.q} delay={i * 0.05}>
+                <div className={`rounded-2xl border transition-colors ${activa ? "border-cielo/60 bg-marca/15" : "border-white/10 bg-panel"}`}>
+                  <button type="button" aria-expanded={activa} onClick={() => setAbierta(activa ? null : i)} className="flex w-full cursor-pointer items-center justify-between gap-4 p-5 text-left text-lg font-bold">
                     {faq.q}
-                  </span>
+                    <motion.span animate={{ rotate: activa ? 45 : 0 }} className="shrink-0 text-lima"><Plus /></motion.span>
+                  </button>
+                  <AnimatePresence initial={false}>
+                    {activa && (
+                      <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} className="overflow-hidden">
+                        <p className="px-5 pb-5 leading-relaxed text-niebla">{faq.a}</p>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
                 </div>
-                
-                <motion.div 
-                  animate={{ 
-                    rotate: isExpanded ? 90 : 0,
-                    scale: isExpanded ? 1.2 : 1
-                  }} 
-                  className={isExpanded ? 'text-white' : 'text-blue-600'}
-                >
-                  <ChevronRight size={20} />
-                </motion.div>
-              </div>
-
-              <AnimatePresence initial={false}>
-                {isExpanded && (
-                  <motion.div 
-                    initial={{ height: 0, opacity: 0, filter: "blur(10px)" }}
-                    animate={{ height: "auto", opacity: 1, filter: "blur(0px)" }}
-                    exit={{ height: 0, opacity: 0, filter: "blur(10px)" }}
-                    transition={{ duration: 0.4, ease: [0.04, 0.62, 0.23, 0.98] }}
-                  >
-                    <div className="px-14 pb-8 text-sm md:text-base text-white/90 leading-relaxed font-medium italic">
-                      <motion.p
-                        initial={{ y: 10, opacity: 0 }}
-                        animate={{ y: 0, opacity: 1 }}
-                        transition={{ delay: 0.1 }}
-                      >
-                        {faq.a}
-                      </motion.p>
-                    </div>
-                  </motion.div>
-                )}
-              </AnimatePresence>
-            </motion.div>
-          );
-        })}
+              </Reveal>
+            );
+          })}
+        </div>
       </div>
-    </div>
+    </section>
   );
 }

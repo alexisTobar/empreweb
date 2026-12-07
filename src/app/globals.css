@@ -1,53 +1,32 @@
 @import "tailwindcss";
 
 @theme {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
+  --color-noche: #060a17;
+  --color-panel: #0d1428;
+  --color-marca: #0a6cff;
+  --color-cielo: #38bdf8;
+  --color-lima: #c6f432;
+  --color-niebla: #a3aecb;
+  --font-sans: var(--font-schibsted), system-ui, sans-serif;
+  --font-titulo: var(--font-bricolage), var(--font-schibsted), sans-serif;
+
 }
 
-:root {
-  --background: #f1f5f9; 
-  --foreground: #020617; 
-  --liquid-color-1: #e2e8f0;
-  --liquid-color-2: #f8fafc;
-  
-  /* MODO CLARO: Tarjetas blancas sólidas con sombra suave */
-  --card-bg: #ffffff;
-  --card-border: rgba(0, 0, 0, 0.08);
-  --card-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.05);
+html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+body { background: var(--color-noche); color: #fff; overflow-x: clip; }
+h1, h2, h3 { text-wrap: balance; }
+:focus-visible { outline: 3px solid var(--color-lima); outline-offset: 3px; }
+
+@layer components {
+  .contenedor { @apply mx-auto w-full max-w-[76rem] px-5; }
+  .titulo { @apply font-titulo text-4xl font-extrabold leading-[1.02] tracking-tight md:text-6xl; }
+  .boton { @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-full px-7 py-4 text-base font-bold transition duration-300 hover:-translate-y-0.5; }
+  .boton-lima { @apply bg-lima text-noche hover:shadow-[0_14px_40px_-10px_rgba(198,244,50,0.7)]; }
+  .boton-linea { @apply border border-white/25 text-white hover:border-white hover:bg-white/10; }
+  .boton-marca { @apply bg-marca text-white hover:shadow-[0_14px_40px_-10px_rgba(10,108,255,0.9)]; }
+  .campo { @apply w-full rounded-2xl border border-white/30 bg-white/10 px-4 py-3.5 text-base transition focus:border-lima; }
 }
 
-.dark {
-  --background: #050505;
-  --foreground: #ffffff;
-  --liquid-color-1: #000b1e;
-  --liquid-color-2: #09001a;
-  
-  /* MODO OSCURO: Gris casi negro SÓLIDO para evitar transparencia */
-  --card-bg: #0c0c0c; 
-  --card-border: rgba(255, 255, 255, 0.08);
-  --card-shadow: 0 0 40px -10px rgba(0, 0, 0, 0.5);
-}
-
-body {
-  background-color: var(--background);
-  color: var(--foreground);
-  overflow-x: hidden;
-  -webkit-font-smoothing: antialiased;
-  transition: background-color 0.5s ease, color 0.5s ease;
-}
-
-/* CLASE MAESTRA CORREGIDA: Ya no es transparente en Dark Mode */
-.glass-pro {
-  background: var(--card-bg);
-  border: 1px solid var(--card-border);
-  box-shadow: var(--card-shadow);
-  /* Eliminamos backdrop-blur porque ahora es sólido */
-  transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-/* Efecto hover premium para resaltar la solidez */
-.glass-pro:hover {
-  border-color: rgba(37, 99, 235, 0.3);
-  transform: translateY(-2px);
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
 }
